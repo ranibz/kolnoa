@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המורה יש לי רעיון - מרעיון לסרט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #8FD6F4; /* תכלת רקע */
+            --primary: #ffca28; /* זהב */
+            --text-color: #222;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: right;
+            overflow-x: hidden;
+        }
+
+        /* --- אייקוני רקע --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-1 { top: 5%; left: 5%; font-size: 15rem; transform: rotate(-15deg); }
+        .bg-2 { bottom: 10%; right: -5%; font-size: 20rem; transform: rotate(10deg); }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #E91E63;
+            text-shadow: 2px 2px 0px #fff;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .subtitle {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-top: 5px;
+            font-weight: 700;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- כרטיס תלת מימד כללי --- */
+        .card-3d {
+            position: relative;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            color: var(--text-color);
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+                inset -3px -3px 7px rgba(0, 0, 0, 0.15),
+                8px 8px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* --- כרטיס משימה/וידאו (כסוף) --- */
+        .video-card {
+            background: linear-gradient(145deg, #ffffff, #dcdcdc);
+            text-align: center;
+        }
+
+        .video-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; color: #000; position: relative; z-index: 2; }
+        .video-desc { font-size: 1.1rem; color: #333; margin-bottom: 20px; position: relative; z-index: 2; }
+        
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: #000;
+            padding: 10px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            position: relative; z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .play-btn:hover { background-color: #ffb300; transform: scale(1.05); }
+
+        /* --- תוכן (צהוב פסטל - צבע תחנה 1) --- */
+        .content-box {
+            background: linear-gradient(145deg, #fff9c4, #fff176);
+        }
+
+        .content-box h2 { margin-top: 0; font-weight: 800; color: #000; position: relative; z-index: 2; }
+        .content-box p, .content-box li { position: relative; z-index: 2; font-size: 1.1rem; font-weight: 500; }
+        
+        .highlight {
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9rem !important;
+        }
+
+        /* --- שאלות (סגול פסטל) --- */
+        .questions-box {
+            background: linear-gradient(145deg, #e1bee7, #ce93d8);
+        }
+        .questions-header {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1); padding-bottom: 10px; position: relative; z-index: 2;
+        }
+        .questions-header h2 { margin: 0; font-size: 1.5rem; }
+
+        /* --- אייקון רקע לכרטיס --- */
+        .bg-card-icon {
+            position: absolute; bottom: -20px; left: 10px; font-size: 8rem;
+            color: rgba(255,255,255,0.4); transform: rotate(-15deg); z-index: 1; pointer-events: none;
+        }
+
+        /* --- הרחבה --- */
+        .hidden-text { display: none; margin-top: 20px; animation: fadeIn 0.5s ease-in-out; position: relative; z-index: 2; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .read-more-btn {
+            background-color: rgba(255,255,255,0.5); color: #000; border: 2px solid #000;
+            padding: 10px 25px; border-radius: 50px; cursor: pointer;
+            font-family: 'Rubik', sans-serif; font-size: 1rem; font-weight: 700;
+            transition: 0.3s; display: block; margin: 20px auto 0; position: relative; z-index: 2;
+        }
+        .read-more-btn:hover { background-color: #000; color: #fff; }
+
+        /* --- נקודות אחיזה (עיצוב פנימי) --- */
+        .point-item {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 4px solid #E91E63;
+        }
+        .point-item h3 { margin-top: 0; color: #E91E63; font-weight: 800; }
+
+        /* כפתור חזרה */
+        .back-btn {
+            position: absolute; top: 20px; right: 20px; text-decoration: none; color: #333;
+            display: flex; align-items: center; gap: 5px; font-weight: 700; padding: 8px 15px;
+            background-color: rgba(255,255,255,0.6); border-radius: 20px; transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { background-color: #fff; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            header { padding-top: 5rem; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <span class="material-icons-round bg-icon bg-1">tips_and_updates</span>
+    <span class="material-icons-round bg-icon bg-2">auto_stories</span>
+
+    <header>
+        <a href="station1.html" class="back-btn">
+            <span class="material-icons-round">arrow_forward</span> חזרה לתחנה 1
+        </a>
+        <span class="material-icons-round main-icon">lightbulb</span>
+        <h1>המורה, יש לי רעיון!</h1>
+        <div class="subtitle">שלב 1.1: מציאת הרעיון הראשוני</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="card-3d video-card">
+            <span class="material-icons-round bg-card-icon" style="transform: rotate(10deg); right: 10px; left: auto;">smart_display</span>
+            <div class="video-title">סרטון הדרכה: מציאת רעיון</div>
+            <div class="video-desc">טומי כהן מסביר על השלב הראשון והחשוב ביותר: איך הופכים מחשבה לסרט.</div>
+            <a href="https://www.youtube.com/watch?v=qVUzJ391wac" target="_blank" class="play-btn">
+                <span class="material-icons-round">play_circle_filled</span> צפייה בסרטון
+            </a>
+            <div style="margin-top: 15px;">
+                <span class="highlight">* הסרטון הופק ומוצג על ידי טומי כהן - מדריך בפיקוח</span>
+            </div>
+        </div>
+        
+        <div class="card-3d content-box">
+            <span class="material-icons-round bg-card-icon">psychology</span>
+            <h2>איך מתחילים?</h2>
+            
+            <p>מציאת רעיון לסרט היא השלב הראשון והחשוב ביותר. חשוב למצוא רעיון שמעניין אתכם, ומבטא את שאיפותיכם כיוצרים.</p>
+            <p>תוכלו לבטא ביקורת, לספר סיפור שחוויתם, או להעלות נושא הקרוב לליבכם. יצירת סרט מקבילה למסע ארוך, ולכן חשוב שנרצה מאוד לצאת למסע הזה.</p>
+
+            <h3 style="margin-top: 20px;">טיפים למציאת רעיון:</h3>
+            <ul style="padding-right: 20px;">
+                <li><strong>השראה מסביב:</strong> סרטים, ספרים, חדשות, שירים.</li>
+                <li><strong>הכי קרוב אליכם:</strong> הביטו פנימה. אירוע מחולל שקרה לכם או לקרובים אליכם.</li>
+                <li><strong>זמן:</strong> רעיון דורש זמן. אמנו את שריר החיפוש.</li>
+                <li><strong>סיפור ולא עלילה:</strong> התחילו ב"על מה הסרט?" ו"מה קורה בסוף?" לפני שצוללים לפרטים.</li>
+            </ul>
+
+            <div id="more-text" class="hidden-text">
+                <h2 style="margin-top: 30px; border-bottom: 2px solid rgba(0,0,0,0.1);">5 נקודות אחיזה למציאת רעיון</h2>
+                
+                <div class="point-item">
+                    <h3>1. סיטואציה</h3>
+                    <p>חפשו סיטואציות קיצוניות (מפחיד, מצחיק, מביך).<br>
+                    <strong>דוגמה:</strong> שני אקסים חייבים להגיש עבודה יחד; בן ואביו תקועים במעלית.</p>
+                </div>
+
+                <div class="point-item">
+                    <h3>2. דמות</h3>
+                    <p>חפשו דמות לא שגרתית או "עגולה" ומורכבת, בעלת תכונות סותרות (למשל: אמיצה אך פחדנית).</p>
+                </div>
+
+                <div class="point-item">
+                    <h3>3. אמירה / ביקורת</h3>
+                    <p>התחילו מביקורת על העולם.<br>
+                    <strong>דוגמה:</strong> "הרשתות החברתיות הן שקר", "הסמארטפונים משכיחים מאיתנו את החשוב באמת".</p>
+                </div>
+
+                <div class="point-item">
+                    <h3>4. לוקיישן</h3>
+                    <p>השראה ממקום מעניין.<br>
+                    <strong>דוגמה:</strong> סרט המתרחש כולו בים או בתוך אוטובוס נטוש.</p>
+                </div>
+
+                <div class="point-item">
+                    <h3>5. קונפליקט והעצמתו</h3>
+                    <p>רעיון טוב מתחיל בדילמה משמעותית. ככל שלדמות יש יותר מה להפסיד - הסרט מעניין יותר.</p>
+                </div>
+            </div>
+
+            <button onclick="toggleText()" id="btn-read-more" class="read-more-btn">להמשך קריאה ⬇️</button>
+        </div>
+
+        <div class="card-3d questions-box">
+            <span class="material-icons-round bg-card-icon">quiz</span>
+            <div class="questions-header">
+                <h2>שאלות מנחות</h2>
+            </div>
+            <ul style="list-style-type: disc; padding-right: 20px; font-weight: 600;">
+                <li>האם רעיון הסרט מעניין או מלהיב אתכם?</li>
+                <li>האם רעיון הסרט חשוב לכם וקרוב לליבכם?</li>
+                <li>האם נושא או עולם הסרט מוכר לכם?</li>
+                <li>האם יש לכם מסר או ביקורת שחשוב לכם להעביר?</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleText() {
+            var moreText = document.getElementById("more-text");
+            var btnText = document.getElementById("btn-read-more");
+
+            if (moreText.style.display === "none" || moreText.style.display === "") {
+                moreText.style.display = "block";
+                btnText.innerHTML = "סגור טקסט ⬆️";
+            } else {
+                moreText.style.display = "none";
+                btnText.innerHTML = "להמשך קריאה ⬇️";
+            }
+        }
+    </script>
+
+</body>
+</html>

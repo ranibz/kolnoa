@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מפת התהליך - מרעיון לסרט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #8FD6F4; /* תכלת רקע כמו בפוסטר */
+            --line-color: #C2185B; /* ורוד כהה לקו ולמספרים */
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- אייקוני רקע --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-1 { top: 5%; left: 5%; font-size: 15rem; transform: rotate(-15deg); }
+        .bg-2 { top: 15%; right: -5%; font-size: 20rem; transform: rotate(10deg); }
+        .bg-3 { top: 40%; left: -2%; font-size: 18rem; transform: rotate(20deg); }
+        .bg-4 { top: 60%; right: 10%; font-size: 12rem; transform: rotate(-10deg); }
+        .bg-5 { bottom: 5%; left: 10%; font-size: 16rem; transform: rotate(5deg); }
+        .bg-6 { top: 50%; right: 40%; font-size: 10rem; opacity: 0.1; }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #E91E63;
+            margin: 0;
+            font-weight: 800;
+            text-shadow: 2px 2px 0px #fff;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        /* --- מבנה ציר הזמן --- */
+        .timeline-wrapper { direction: ltr; position: relative; z-index: 1; }
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; padding: 40px 0; }
+        
+        /* הקו המרכזי */
+        .timeline::after {
+            content: ''; position: absolute; width: 6px; background-color: var(--line-color);
+            top: 0; bottom: 0; left: 50%; margin-left: -3px; z-index: 0;
+        }
+
+        .container {
+            padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box;
+            --arrow-color: #fff; /* דיפולט */
+        }
+        .right { left: 50%; }
+        .left { left: 0; }
+
+        /* --- העיגולים עם המספרים --- */
+        .container::after {
+            content: attr(data-number); position: absolute; width: 45px; height: 45px;
+            background-color: var(--line-color); border: 4px solid var(--bg-color);
+            top: 20px; border-radius: 50%; z-index: 1; color: white; font-weight: bold;
+            font-size: 1.3rem; text-align: center; line-height: 45px;
+            box-shadow: 0 0 0 3px var(--line-color);
+        }
+        .right::after { left: -26px; right: auto; }
+        .left::after { left: auto; right: -26px; }
+
+        /* --- כרטיס תלת מימדי --- */
+        .content {
+            padding: 25px 30px;
+            position: relative;
+            border-radius: 20px;
+            text-align: right;
+            direction: rtl;
+            text-decoration: none;
+            display: block;
+            color: var(--text-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.7),
+                inset -3px -3px 7px rgba(0, 0, 0, 0.2),
+                5px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .content:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.8),
+                inset -3px -3px 7px rgba(0, 0, 0, 0.2),
+                12px 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 8rem;
+            color: rgba(0,0,0,0.05);
+            transform: rotate(-15deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content h2, .content ul { position: relative; z-index: 1; text-shadow: 1px 1px 1px rgba(255,255,255,0.5); }
+        .content h2 { margin: 0 0 15px 0; font-size: 1.6rem; font-weight: 800; color: #000; border-bottom: 2px solid rgba(0,0,0,0.1); padding-bottom: 8px; }
+        .content ul { padding-right: 20px; margin: 0; list-style-type: disc; }
+        .content li { margin-bottom: 8px; font-size: 1rem; line-height: 1.4; font-weight: 500; }
+
+        /* --- צבעים לתיבות --- */
+        .container[data-number="1"] { --arrow-color: #d0d0d0; }
+        .container[data-number="1"] .content { background: linear-gradient(145deg, #ffffff, #b0b0b0); } /* כסף */
+
+        .container[data-number="2"] { --arrow-color: #e8c3a0; }
+        .container[data-number="2"] .content { background: linear-gradient(145deg, #ffe4c4, #d2a679); } /* ברונזה */
+        
+        .container[data-number="3"] { --arrow-color: #a9c5d6; }
+        .container[data-number="3"] .content { background: linear-gradient(145deg, #e0f2ff, #90afc5); } /* פלדה */
+
+        .container[data-number="4"] { --arrow-color: #e6d690; }
+        .container[data-number="4"] .content { background: linear-gradient(145deg, #fff8d0, #cbb860); } /* זהב */
+
+        .container[data-number="5"] { --arrow-color: #aed5c3; }
+        .container[data-number="5"] .content { background: linear-gradient(145deg, #e0fff0, #94bea9); } /* מנטה */
+
+        .container[data-number="6"] { --arrow-color: #cfaed6; }
+        .container[data-number="6"] .content { background: linear-gradient(145deg, #f5e0ff, #b094c0); } /* לילך */
+
+        .container[data-number="7"] { --arrow-color: #e2b8b0; }
+        .container[data-number="7"] .content { background: linear-gradient(145deg, #ffe8e0, #c59890); } /* נחושת */
+
+        .container[data-number="8"] { --arrow-color: #bfc7d0; }
+        .container[data-number="8"] .content { background: linear-gradient(145deg, #eef3f8, #a0a8b0); } /* טיטניום */
+
+        .container[data-number="9"] { --arrow-color: #a0d8ef; }
+        .container[data-number="9"] .content { background: linear-gradient(145deg, #d0f0ff, #80c0e0); } /* שמיים */
+
+        .container[data-number="10"] { --arrow-color: #e0cd95; }
+        .container[data-number="10"] .content { background: linear-gradient(145deg, #fff2c0, #c0a870); } /* פליז */
+
+        /* --- חיצים --- */
+        .right::before {
+            content: " "; height: 0; position: absolute; top: 28px; width: 0; z-index: 1; left: 30px;
+            border: medium solid white; border-width: 10px 10px 10px 0;
+            border-color: transparent var(--arrow-color) transparent transparent; 
+        }
+        .left::before {
+            content: " "; height: 0; position: absolute; top: 28px; width: 0; z-index: 1; right: 30px;
+            border: medium solid white; border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent var(--arrow-color);
+        }
+
+        /* --- מובייל --- */
+        @media screen and (max-width: 600px) {
+            .timeline::after { left: 31px; }
+            .container { width: 100%; padding-left: 75px; padding-right: 20px; }
+            .right { left: 0%; } .left { left: 0%; }
+            .right::after, .left::after { left: 9px; right: auto; }
+            .left::before, .right::before {
+                left: 65px; right: auto; border-width: 10px 10px 10px 0;
+                border-color: transparent var(--arrow-color) transparent transparent;
+            }
+            .bg-icon { opacity: 0.08; }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <span class="material-icons-round bg-icon bg-1">lightbulb</span>
+    <span class="material-icons-round bg-icon bg-2">movie_filter</span>
+    <span class="material-icons-round bg-icon bg-3">face</span>
+    <span class="material-icons-round bg-icon bg-4">videocam</span>
+    <span class="material-icons-round bg-icon bg-5">auto_fix_high</span>
+    <span class="material-icons-round bg-icon bg-6">mic</span>
+
+    <header>
+        <h1>מרעיון לסרט</h1>
+        <div style="font-size: 1.5rem; color: #fff; font-weight: bold;">מפת התהליך</div>
+    </header>
+
+    <div class="timeline-wrapper">
+    <div class="timeline">
+        
+        <div class="container right" data-number="1">
+            <a href="1/1.html" class="content">
+                <span class="material-icons-round card-icon">emoji_objects</span>
+                <h2>רעיון ותחקיר</h2>
+                <ul>
+                    <li>יש לי רעיון</li>
+                    <li>קביעת נקודת מבט</li>
+                    <li>פרמיס לוג ליין - תקציר</li>
+                    <li>תחקיר נושא / דמות</li>
+                    <li>סינופסיס</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container left" data-number="2">
+            <a href="2/2.html" class="content">
+                <span class="material-icons-round card-icon">theater_comedy</span>
+                <h2>ז'אנר ושפה קולנועית</h2>
+                <ul>
+                    <li>זיהוי מאפייני ז'אנר</li>
+                    <li>אסתטיקה לניהול רשתות</li>
+                    <li>קביעת מסרים ויעדים</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container right" data-number="3">
+            <a href="3/3.html" class="content">
+                <span class="material-icons-round card-icon">person</span>
+                <h2>פיתוח דמות וטריטמנט</h2>
+                <ul>
+                    <li>אפיון דמות</li>
+                    <li>כתיבת טריטמנט</li>
+                    <li>ישיבות צוות</li>
+                    <li>תיעוד BTS לפיתוח</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container left" data-number="4">
+            <a href="4/4.html" class="content">
+                <span class="material-icons-round card-icon">description</span>
+                <h2>תסריט והשראות</h2>
+                <ul>
+                    <li>איתור השראות ויזואליות</li>
+                    <li>כתיבת תסריט</li>
+                    <li>סרטוני השראה לרשתות</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container right" data-number="5">
+            <a href="5/5.html" class="content">
+                <span class="material-icons-round card-icon">place</span>
+                <h2>סיור לוקיישן</h2>
+                <ul>
+                    <li>מציאת אתר צילום</li>
+                    <li>איתור קשיים ופתרונות</li>
+                    <li>תיעוד הסיור לרשתות</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container left" data-number="6">
+            <a href="6/6.html" class="content">
+                <span class="material-icons-round card-icon">grid_view</span>
+                <h2>פלורפלן ושוטינג</h2>
+                <ul>
+                    <li>פלורפלן (תוכנית רצפה)</li>
+                    <li>כתיבת שוטינג</li>
+                    <li>הסבר ויזואלי לרשתות</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container right" data-number="7">
+            <a href="7/7.html" class="content">
+                <span class="material-icons-round card-icon">recent_actors</span>
+                <h2>ליהוק וחזרות</h2>
+                <ul>
+                    <li>ליהוק ומאצ'ינג</li>
+                    <li>חזרות עם שחקנים</li>
+                    <li>תיעוד אודישנים</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container left" data-number="8">
+            <a href="8/8.html" class="content">
+                <span class="material-icons-round card-icon">checklist_rtl</span>
+                <h2>ברייקדאון וטסטים</h2>
+                <ul>
+                    <li>לו"ז צילומים</li>
+                    <li>טסטים לציוד ולוקיישן</li>
+                    <li>הכנות טכניות</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container right" data-number="9">
+            <a href="9/9.html" class="content">
+                <span class="material-icons-round card-icon">movie</span>
+                <h2>צילומים</h2>
+                <ul>
+                    <li>ימי צילום בפועל</li>
+                    <li>ניהול סט</li>
+                    <li>תיעוד BTS מהסט</li>
+                </ul>
+            </a>
+        </div>
+
+        <div class="container left" data-number="10">
+            <a href="10/10.html" class="content">
+                <span class="material-icons-round card-icon">content_cut</span>
+                <h2>עריכה</h2>
+                <ul>
+                    <li>עריכת תמונה וסאונד</li>
+                    <li>תיקוני צבע וכתוביות</li>
+                    <li>פיין קאט והפצה</li>
+                </ul>
+            </a>
+        </div>
+
+    </div>
+    </div>
+
+</body>
+</html>

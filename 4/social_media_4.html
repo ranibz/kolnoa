@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול רשתות חברתיות 4.4 - מרעיון לסרט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffca28; /* זהב */
+            --primary-hover: #ffb300;
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #f5f5f5;
+            --text-muted: #b0bec5;
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, #000, #2c2c2c);
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+        }
+
+        h1 { margin: 0; font-size: 2rem; color: var(--primary); }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        /* --- Content Box --- */
+        .content-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            margin-bottom: 30px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .content-box h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .content-box p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+        }
+
+        .content-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            padding: 8px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.5);
+        }
+        .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        @media (max-width: 600px) {
+            .back-btn { position: static; margin-bottom: 15px; display: inline-flex; }
+            header { display: flex; flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="station4.html" class="back-btn">
+            <span class="material-icons-round">arrow_forward</span> חזרה לתחנה 4
+        </a>
+        <h1>ניהול רשתות חברתיות</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="content-box">
+            <h2>יצירת סרטונים המתארים את הנקודות המרכזיות של התסריט ואת מקורות ההשראה.</h2>
+            
+            <p>בפרק זה נפיק סרטוני רשת התארים את תהליך העבודה על התסריט. נצלם ראיונות עם התסריטאים, נבקש מהם לספר על העלילה המרכזית של הסרט, על הדמויות הראשיות ועל הקונפליקט.</p>
+            
+            <p>בפרק זה נתייחס גם למקורות ההשראה. נוכל להפיק סרטוני רשת הקצרים המשווים סצנות המוות את מקורות ההשראה שלנו לתסריט ולצילומים אותם תכננו.</p>
+            
+            <p>אפשר לשלב בתוך הסרטונים חומרים מתוך סצנות המהוות עבורנו השראה. נוכל להשתמש בקריינות כדי לתאר את הבחירות שלנו ואת הסיבות שבגללן בחרנו את מקורות ההשראה.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

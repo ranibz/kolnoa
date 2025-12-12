@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול רשתות חברתיות 3.4 - מרעיון לסרט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #8FD6F4; /* תכלת רקע (כמו בפוסטר) */
+            --primary: #ffca28; /* זהב */
+            --text-color: #222;
+            --text-muted: #444;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: right;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- אייקוני רקע ענקיים --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-1 { top: 5%; left: 5%; font-size: 15rem; transform: rotate(-15deg); }
+        .bg-2 { bottom: 10%; right: -5%; font-size: 20rem; transform: rotate(10deg); }
+        .bg-3 { top: 40%; left: -2%; font-size: 18rem; transform: rotate(20deg); }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #E91E63; /* ורוד כהה */
+            text-shadow: 2px 2px 0px #fff;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .subtitle {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-top: 5px;
+            font-weight: 700;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- עיצוב תלת מימד לכרטיסים (Card 3D) --- */
+        .card-3d {
+            position: relative;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            color: var(--text-color);
+            border: none;
+            overflow: hidden; /* שהאייקון הגדול לא יגלוש */
+            
+            /* אפקט תלת מימד */
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+                inset -3px -3px 7px rgba(0, 0, 0, 0.15),
+                8px 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- כרטיס משימה (Task Card) - עיצוב כסוף --- */
+        .task-card {
+            background: linear-gradient(145deg, #ffffff, #dcdcdc);
+            text-align: center;
+        }
+
+        .task-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #000;
+            position: relative; z-index: 2;
+        }
+
+        .task-desc {
+            font-size: 1.2rem;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative; z-index: 2;
+        }
+
+        /* --- תוכן (Content Box) - עיצוב פסטל (ירוק מנטה) --- */
+        .content-box {
+            background: linear-gradient(145deg, #c8e6c9, #a5d6a7);
+        }
+
+        .content-box h2 {
+            margin-top: 0;
+            font-weight: 800;
+            color: #000;
+            position: relative; z-index: 2;
+        }
+
+        .content-box p, .content-box li {
+            position: relative; z-index: 2;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* --- שאלות מנחות (Questions Box) - עיצוב פסטל (סגול) --- */
+        .questions-box {
+            background: linear-gradient(145deg, #e1bee7, #ce93d8);
+        }
+        
+        .questions-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+            position: relative; z-index: 2;
+        }
+
+        .questions-header h2 { margin: 0; font-size: 1.8rem; }
+
+        /* --- אייקון ענק ברקע הכרטיס --- */
+        .bg-card-icon {
+            position: absolute;
+            bottom: -20px;
+            left: 10px;
+            font-size: 10rem;
+            color: rgba(255,255,255,0.35);
+            transform: rotate(-15deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- כפתור הרחבה --- */
+        .hidden-text { display: none; margin-top: 20px; animation: fadeIn 0.5s ease-in-out; position: relative; z-index: 2; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .read-more-btn {
+            background-color: rgba(255,255,255,0.5);
+            color: #000;
+            border: 2px solid #000;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: 0.3s;
+            display: block;
+            margin: 20px auto 0;
+            position: relative; z-index: 2;
+        }
+        .read-more-btn:hover { background-color: #000; color: #fff; }
+
+        /* --- תיבת דגשים טכניים --- */
+        .tech-box {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 5px solid #E91E63;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .tech-title { font-weight: 800; font-size: 1.2rem; color: #E91E63; display: block; margin-bottom: 10px; }
+
+        /* כפתור חזרה */
+        .back-btn {
+            position: absolute; top: 20px; right: 20px; text-decoration: none; color: #333;
+            display: flex; align-items: center; gap: 5px; font-weight: 700; padding: 8px 15px;
+            background-color: rgba(255,255,255,0.6); border-radius: 20px; transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { background-color: #fff; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            header { padding-top: 5rem; }
+            h1 { font-size: 2.5rem; }
+            .bg-card-icon { font-size: 6rem; bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <span class="material-icons-round bg-icon bg-1">campaign</span>
+    <span class="material-icons-round bg-icon bg-2">smartphone</span>
+    <span class="material-icons-round bg-icon bg-3">share</span>
+
+    <header>
+        <a href="station3.html" class="back-btn">
+            <span class="material-icons-round">arrow_forward</span> חזרה לתחנה 3
+        </a>
+        <span class="material-icons-round main-icon">campaign</span>
+        <h1>ניהול רשתות חברתיות</h1>
+        <div class="subtitle">שלב 3.4: יצירת סרטוני דמות וטריטמנט</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="card-3d task-card">
+            <span class="material-icons-round bg-card-icon">video_camera_front</span>
+            <div class="task-title">המשימה: סרטוני דמות וטריטמנט</div>
+            <div class="task-desc">
+                יצירת תוכן לרשתות החברתיות המציג את הדמויות ואת התהליך היצירתי מאחורי כתיבת הטריטמנט.
+            </div>
+        </div>
+        
+        <div class="card-3d content-box">
+            <span class="material-icons-round bg-card-icon">description</span>
+            <h2>יצירת סרטונים המתארים את מאפייני הדמויות והטריטמנט</h2>
+            
+            <p>בשלב זה נצלם סרטוני רשת המתארים את מאפייני הדמויות והטריטמנט. אפשר ליצור סרטונים קצרים שבהם חברי הצוות מספרים על הדמויות הראשיות והמשניות בסרט.</p>
+
+            <div id="more-text" class="hidden-text">
+                
+                <h3>רעיונות נוספים לסרטונים:</h3>
+                <ul style="list-style-type: disc; margin-right: 20px; margin-bottom: 20px;">
+                    <li>תיעוד של ויכוח מעניין בשלב כתיבת התסריט בין חברי הצוות.</li>
+                    <li>סרטון שמסביר את השיקולים השונים שהובילו לבחירת הדמויות.</li>
+                </ul>
+
+                <p><strong>בסרטונים אלו נסביר:</strong> מה הקונפליקט המרכזי של הדמויות? מה הנושא החברתי של הסרט? אילו שיקולים עמדו במרכז הבחירה בדמויות ובאפיונם?</p>
+
+                <div class="tech-box">
+                    <span class="tech-title">דגשים טכניים להפקה:</span>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li>✅ <strong>כמות:</strong> אפשר ליצור יותר מסרטון אחד.</li>
+                        <li>✅ <strong>קצב:</strong> מהיר, בהתאם לשפת הרשת.</li>
+                        <li>✅ <strong>מיקוד:</strong> קצר וממוקד.</li>
+                        <li>✅ <strong>סאונד:</strong> איכותי (מיקרופון חיצוני או חדר שקט).</li>
+                        <li>✅ <strong>צילום:</strong> אנכי (לאורך) בטלפון.</li>
+                        <li>✅ <strong>עריכה:</strong> שילוב טייקים, ויז'ואל וכתוביות (InShot, CapCut).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleText()" id="btn-read-more" class="read-more-btn">להמשך קריאה ⬇️</button>
+        </div>
+
+        <div class="card-3d questions-box">
+            <span class="material-icons-round bg-card-icon">quiz</span>
+            <div class="questions-header">
+                <h2>שאלות מנחות ליצירת התוכן</h2>
+            </div>
+            <ul style="list-style-type: disc; padding-right: 20px; font-size: 1.1rem; font-weight: 500; position: relative; z-index: 2;">
+                <li>מה הקונפליקט המרכזי של הדמויות?</li>
+                <li>מה הנושא החברתי של הסרט?</li>
+                <li>אילו שיקולים עמדו במרכז הבחירה בדמויות ובאפיונם?</li>
+                <li>האם הסרטון מותאם לשפת הרשת (קצב מהיר, עריכה דינמית)?</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleText() {
+            var moreText = document.getElementById("more-text");
+            var btnText = document.getElementById("btn-read-more");
+
+            if (moreText.style.display === "none" || moreText.style.display === "") {
+                moreText.style.display = "block";
+                btnText.innerHTML = "סגור טקסט ⬆️";
+            } else {
+                moreText.style.display = "none";
+                btnText.innerHTML = "להמשך קריאה ⬇️";
+            }
+        }
+    </script>
+
+</body>
+</html>

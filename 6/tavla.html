@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>טבלת שוטינג - מרעיון לסרט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #8FD6F4; /* תכלת רקע */
+            --primary: #ffca28; /* זהב */
+            --text-color: #222;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: right;
+            overflow-x: hidden;
+        }
+
+        /* --- אייקוני רקע --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-1 { top: 5%; left: 5%; font-size: 15rem; transform: rotate(-15deg); }
+        .bg-2 { bottom: 10%; right: -5%; font-size: 20rem; transform: rotate(10deg); }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 1rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E91E63;
+            text-shadow: 2px 2px 0px #fff;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        /* --- Container --- */
+        .container {
+            max-width: 1100px; /* רחב יותר בשביל הטבלה */
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- כרטיס הטבלה (עיצוב נקי לכתיבה) --- */
+        .table-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.1),
+                inset 0 0 0 1px rgba(0,0,0,0.05);
+            border-top: 6px solid #E91E63;
+            overflow-x: auto; /* גלילה במובייל */
+        }
+
+        .scene-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #E91E63;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Table Styling --- */
+        table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: 800;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        td {
+            height: 40px; /* גובה מינימלי לשורה ריקה */
+            background-color: #fff;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fcfcfc;
+        }
+
+        /* עמודות */
+        .col-shot-num { width: 5%; font-weight: bold; }
+        .col-size-lens { width: 15%; }
+        .col-angle { width: 10%; }
+        .col-camera { width: 10%; }
+        .col-description { width: 30%; text-align: right; }
+        .col-sound { width: 15%; }
+        .col-notes { width: 15%; }
+
+        /* כפתור חזרה */
+        .back-btn {
+            position: absolute; top: 20px; right: 20px; text-decoration: none; color: #333;
+            display: flex; align-items: center; gap: 5px; font-weight: 700; padding: 8px 15px;
+            background-color: rgba(255,255,255,0.6); border-radius: 20px; transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { background-color: #fff; transform: scale(1.05); }
+
+        /* כפתור הדפסה */
+        .print-btn {
+            display: block; width: fit-content; margin: 30px auto 0;
+            background: #222; color: #fff; padding: 10px 30px;
+            border-radius: 50px; text-decoration: none; cursor: pointer;
+            font-weight: bold; transition: 0.3s; border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover { background: #000; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            header { padding-top: 5rem; }
+            h1 { font-size: 2rem; }
+        }
+
+        /* --- הגדרות הדפסה --- */
+        @media print {
+            body { background-color: #fff; color: #000; padding: 0; margin: 0; }
+            .bg-icon, .back-btn, header, .print-btn { display: none; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .table-card { box-shadow: none; border: none; padding: 0; margin: 0; border-radius: 0; }
+            th { background-color: #eee !important; color: #000 !important; border: 1px solid #000 !important; -webkit-print-color-adjust: exact; }
+            td { border: 1px solid #000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <span class="material-icons-round bg-icon bg-1">list_alt</span>
+    <span class="material-icons-round bg-icon bg-2">movie</span>
+
+    <header>
+        <a href="station6.html" class="back-btn">
+            <span class="material-icons-round">arrow_forward</span> חזרה לתחנה 6
+        </a>
+        <span class="material-icons-round main-icon">table_view</span>
+        <h1>טבלת שוטינג</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="table-card">
+            <div class="scene-title">
+                סצנה 1 – חוץ. כניסה לבית - לילה
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-shot-num">#</th>
+                        <th class="col-size-lens">גודל / עדשה</th>
+                        <th class="col-angle">זווית</th>
+                        <th class="col-camera">עמדה</th>
+                        <th class="col-description" style="text-align: center;">תיאור השוט</th>
+                        <th class="col-sound">סאונד</th>
+                        <th class="col-notes">הערות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button onclick="window.print()" class="print-btn">
+            <span class="material-icons-round" style="vertical-align: middle; margin-left: 5px;">print</span> הדפסת הטבלה
+        </button>
+
+    </div>
+
+</body>
+</html>

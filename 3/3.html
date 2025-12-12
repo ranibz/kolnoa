@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תחנה 3: פיתוח דמות וטריטמנט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #8FD6F4; /* תכלת רקע (כמו בפוסטר) */
+            --primary: #ffca28; /* זהב */
+            --text-color: #222;
+            --text-muted: #444;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: right;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- אייקוני רקע ענקיים --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-1 { top: 5%; left: 5%; font-size: 15rem; transform: rotate(-15deg); }
+        .bg-2 { bottom: 10%; right: -5%; font-size: 20rem; transform: rotate(10deg); }
+        .bg-3 { top: 40%; left: -2%; font-size: 18rem; transform: rotate(20deg); }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #E91E63; /* ורוד כהה לכותרת */
+            text-shadow: 2px 2px 0px #fff;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .subtitle {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-top: 5px;
+            font-weight: 700;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- עיצוב תלת מימד בסיסי --- */
+        .card-3d {
+            position: relative;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: right;
+            text-decoration: none;
+            display: block;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: none;
+            
+            /* אפקט תלת מימד */
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+                inset -3px -3px 7px rgba(0, 0, 0, 0.15),
+                8px 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-3d:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 1),
+                inset -3px -3px 7px rgba(0, 0, 0, 0.1),
+                15px 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- כרטיס וידאו: כסוף --- */
+        .video-card {
+            background: linear-gradient(145deg, #ffffff, #b0b0b0);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .video-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; color: #000; position: relative; z-index: 2;}
+        .video-desc { color: #333; margin-bottom: 25px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; position: relative; z-index: 2;}
+        
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: #000;
+            padding: 12px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .play-btn:hover { background-color: #ffb300; transform: scale(1.05); }
+
+
+        /* --- רשת כרטיסים --- */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .nav-content { position: relative; z-index: 2; }
+        
+        .nav-card h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #000;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.4);
+        }
+
+        /* --- אייקון גדול ברקע --- */
+        .card-icon {
+            position: absolute;
+            bottom: -15px;
+            left: 10px;
+            font-size: 8rem;
+            color: rgba(255,255,255,0.35);
+            transform: rotate(-10deg);
+            z-index: 1;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .nav-card:hover .card-icon {
+            transform: rotate(0deg) scale(1.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* --- צבעים ייחודיים לכרטיסי תחנה 3 --- */
+        
+        /* 3.1 אפיון דמות - אפרסק/ורדרד */
+        .nav-card:nth-child(1) { background: linear-gradient(145deg, #ffccbc, #ffab91); }
+        
+        /* 3.2 טריטמנט - צהוב בהיר */
+        .nav-card:nth-child(2) { background: linear-gradient(145deg, #fff59d, #fff176); }
+
+        /* 3.3 ישיבות צוות - סגול בהיר */
+        .nav-card:nth-child(3) { background: linear-gradient(145deg, #e1bee7, #ce93d8); }
+        
+        /* 3.4 ניהול רשתות - ירוק בהיר */
+        .nav-card:nth-child(4) { background: linear-gradient(145deg, #c8e6c9, #a5d6a7); }
+
+        /* כפתור חזרה */
+        .back-btn {
+            position: absolute; top: 20px; right: 20px; text-decoration: none; color: #333;
+            display: flex; align-items: center; gap: 5px; font-weight: 700; padding: 8px 15px;
+            background-color: rgba(255,255,255,0.6); border-radius: 20px; transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { background-color: #fff; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            header { padding-top: 5rem; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <span class="material-icons-round bg-icon bg-1">psychology</span>
+    <span class="material-icons-round bg-icon bg-2">edit_note</span>
+    <span class="material-icons-round bg-icon bg-3">groups</span>
+
+    <header>
+        <a href="index.html" class="back-btn">
+            <span class="material-icons-round">arrow_forward</span> חזרה למפה
+        </a>
+        <span class="material-icons-round main-icon">face_6</span>
+        <h1>תחנה מס' 3</h1>
+        <div class="subtitle">פיתוח דמות וטריטמנט</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="video-card card-3d">
+            <span class="material-icons-round card-icon" style="top: 10px; right: 10px; font-size: 6rem; transform: rotate(10deg);">movie_creation</span>
+            
+            <div class="video-title">סרטון פתיחה: פיתוח דמות וטריטמנט</div>
+            <div class="video-desc">
+                טומי כהן מציג את השלבים הראשונים בפיתוח הסרט: איך מאפיינים דמות, כותבים את שלד הסיפור (טריטמנט) ומקיימים ישיבות הפקה יעילות.
+            </div>
+            <a href="https://www.youtube.com/watch?v=mNBRRUqWbXQ" target="_blank" class="play-btn">
+                <span class="material-icons-round">play_circle_filled</span> צפייה בסרטון
+            </a>
+        </div>
+
+        <div class="grid-menu">
+            
+            <a href="ifyoon.html" class="nav-card card-3d">
+                <span class="material-icons-round card-icon">face</span>
+                <div class="nav-content">
+                    <h3>3.1 אפיון דמות</h3>
+                </div>
+            </a>
+
+            <a href="tritment.html" class="nav-card card-3d">
+                <span class="material-icons-round card-icon">edit_note</span>
+                <div class="nav-content">
+                    <h3>3.2 כתיבת טריטמנט</h3>
+                </div>
+            </a>
+
+            <a href="team_meetings.html" class="nav-card card-3d">
+                <span class="material-icons-round card-icon">groups</span>
+                <div class="nav-content">
+                    <h3>3.3 ישיבות צוות</h3>
+                </div>
+            </a>
+            
+            <a href="social_media_3.html" class="nav-card card-3d">
+                <span class="material-icons-round card-icon">campaign</span>
+                <div class="nav-content">
+                    <h3>3.4 ניהול רשתות חברתיות</h3>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

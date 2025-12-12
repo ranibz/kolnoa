@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פורמטים להפקה - מרעיון לסרט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #8FD6F4; /* תכלת רקע */
+            --primary: #ffca28; /* זהב */
+            --text-color: #222;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: right;
+            overflow-x: hidden;
+        }
+
+        /* --- אייקוני רקע --- */
+        .bg-icon {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-1 { top: 5%; left: 5%; font-size: 15rem; transform: rotate(-15deg); }
+        .bg-2 { bottom: 10%; right: -5%; font-size: 20rem; transform: rotate(10deg); }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #E91E63;
+            text-shadow: 2px 2px 0px #fff;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- אזורי הפורמטים (עיצוב כרטיס תלת מימד) --- */
+        .format-section {
+            background: rgba(255, 255, 255, 0.85); /* רקע בהיר ונקי לקריאות */
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+                8px 8px 20px rgba(0,0,0,0.1);
+            border-right: 6px solid #E91E63; /* פס צבעוני בצד */
+        }
+
+        .section-title {
+            color: #E91E63;
+            border-bottom: 2px solid #E91E63;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .sub-header {
+            background: rgba(233, 30, 99, 0.1); /* ורוד בהיר מאוד */
+            padding: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            color: #333;
+        }
+
+        /* --- טבלאות --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 1rem;
+            background-color: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #ffca28; /* כותרת בזהב */
+            color: #000;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* קווי מילוי ידני */
+        .fill-line {
+            display: inline-block;
+            border-bottom: 1px solid #777;
+            width: 150px;
+            margin: 0 10px;
+        }
+
+        /* כפתור חזרה */
+        .back-btn {
+            position: absolute; top: 20px; right: 20px; text-decoration: none; color: #333;
+            display: flex; align-items: center; gap: 5px; font-weight: 700; padding: 8px 15px;
+            background-color: rgba(255,255,255,0.6); border-radius: 20px; transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { background-color: #fff; transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            header { padding-top: 5rem; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 5px; }
+            .format-section { padding: 15px; }
+        }
+
+        /* התאמה להדפסה */
+        @media print {
+            body { background-color: #fff; color: #000; }
+            .bg-icon, .back-btn, header { display: none; }
+            .format-section { box-shadow: none; border: 1px solid #000; margin: 0 0 20px 0; page-break-inside: avoid; }
+            .container { width: 100%; max-width: 100%; padding: 0; }
+            th { background-color: #eee !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <span class="material-icons-round bg-icon bg-1">table_chart</span>
+    <span class="material-icons-round bg-icon bg-2">list_alt</span>
+
+    <header>
+        <a href="floor_plan_6_1.html" class="back-btn">
+            <span class="material-icons-round">arrow_forward</span> חזרה לפלורפלן
+        </a>
+        <h1>פורמטים להפקה</h1>
+    </header>
+
+    <div class="container">
+
+        <div class="format-section">
+            <h2 class="section-title">שוטינג (Shooting Script)</h2>
+            <div class="sub-header">סצנה 1 – חוץ. כניסה לבית - לילה</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>מס' שוט</th>
+                        <th>גודל</th>
+                        <th>זווית</th>
+                        <th>תיאור השוט</th>
+                        <th>סאונד</th>
+                        <th>העמדת מצלמה</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="format-section">
+            <h2 class="section-title">BREAKDOWN (ניתוח לוקיישן)</h2>
+            <p>יש להכין דף כזה לכל לוקיישן בנפרד.</p>
+            <div style="margin-bottom: 15px;">
+                לוקיישן: <span class="fill-line"></span> תאריך צילום: <span class="fill-line"></span>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>מס' סצנה</th>
+                        <th>יום/לילה</th>
+                        <th>פנים/חוץ</th>
+                        <th>מיקום</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                </tbody>
+            </table>
+
+            <br>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">קטגוריה</th>
+                        <th>פירוט ודרישות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>שחקנים</strong></td><td><br></td></tr>
+                    <tr><td><strong>פרופס</strong> (אביזרים)</td><td><br></td></tr>
+                    <tr><td><strong>תלבושות</strong></td><td><br></td></tr>
+                    <tr><td><strong>שונות</strong></td><td><br></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="format-section">
+            <h2 class="section-title">לו"ז צילומים</h2>
+            <div class="sub-header">דוגמה לבניית לו"ז זמנים | יום: ראשון | תאריך: 20.12.09</div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>שעה</th>
+                        <th>פעילות / סצנה</th>
+                        <th>משתתפים / הערות</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>07:00 - 08:00</td><td>התארגנות, קפה, הקמת סט</td><td>כל הצוות</td></tr>
+                    <tr><td>08:00 - 10:00</td><td>צילום סצנה 1</td><td>שחקנים: דני, יעל</td></tr>
+                    <tr><td>10:00 - 10:30</td><td>הפסקת בוקר</td><td></td></tr>
+                    <tr><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="format-section">
+            <h2 class="section-title">מעקב אחר טייקים (דוח סקריפט)</h2>
+            <p>לשימוש בזמן הצילום עצמו.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>סצנה</th>
+                        <th>שוט</th>
+                        <th>טייק</th>
+                        <th>הערות (טוב/לא טוב/סאונד)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td></td><td></td><td>1</td><td></td></tr>
+                    <tr><td></td><td></td><td>2</td><td></td></tr>
+                    <tr><td></td><td></td><td>3</td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
